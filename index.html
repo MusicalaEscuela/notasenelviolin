@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notas en el Violín · Musicala</title>
+  <meta name="description" content="Guía interactiva para entender las notas al aire y encontrarlas en el diapasón del violín (posiciones 0 a 7)." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img src="logo.png" alt="Musicala" class="logo" />
+      <div>
+        <h1>Notas en el Violín</h1>
+        <div class="subtitle">
+          Guía práctica para ubicar notas: cuerdas al aire y pasos cromáticos (0 a 7).
+          Ideal para principiantes y docentes.
+        </div>
+        <div class="chips">
+          <span class="chip">Cuerdas al aire: Sol · Re · La · Mi</span>
+          <span class="chip">Cada número = 1 semitono</span>
+          <span class="chip">Primera posición sugerida</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap grid cols-2">
+    <!-- 1) Cuerdas al aire -->
+    <section class="card">
+      <h2>1) ¿Cuáles son las notas al aire?</h2>
+      <p class="muted">
+        Las cuerdas al aire son la base para afinar y orientarte en el diapasón.
+        En el violín (de grave a agudo) son:
+        <strong>Sol</strong> (4ª cuerda),
+        <strong>Re</strong> (3ª),
+        <strong>La</strong> (2ª) y
+        <strong>Mi</strong> (1ª).
+      </p>
+      <div class="open-strings">
+        <div class="note-pill"><div class="letter">G3</div><div class="solfege">Sol — 4ª cuerda</div></div>
+        <div class="note-pill"><div class="letter">D4</div><div class="solfege">Re — 3ª cuerda</div></div>
+        <div class="note-pill"><div class="letter">A4</div><div class="solfege">La — 2ª cuerda</div></div>
+        <div class="note-pill"><div class="letter">E5</div><div class="solfege">Mi — 1ª cuerda</div></div>
+      </div>
+    </section>
+
+    <!-- 2) Cómo encontrar -->
+    <section class="card">
+      <h2>2) ¿Cómo encuentro las demás notas?</h2>
+      <p class="muted">
+        Imagina “trastes invisibles”: cada paso (1, 2, 3…) es <strong>medio tono</strong>.
+        Si partes de una cuerda al aire y avanzas n semitonos, obtienes la nueva nota.
+      </p>
+      <p class="muted">
+        Ejemplo: en la cuerda de <strong>Mi</strong>, 1 = <strong>Fa</strong>,
+        2 = <strong>Fa♯/Sol♭</strong>, 3 = <strong>Sol</strong>…
+      </p>
+    </section>
+
+    <!-- 3) Tabla cromática -->
+    <section class="card" style="grid-column:1/-1">
+      <h2>3) Mapa cromático por cuerda (0–7)</h2>
+      <div class="toolbar">
+        <select id="naming">
+          <option value="latin" selected>Mostrar en DO-RE-MI (♯/♭)</option>
+          <option value="anglo">Mostrar en letras A-B-C (#/b)</option>
+        </select>
+        <input id="query" type="text" placeholder="Busca una nota (Do, F#, Sib...)" />
+        <button class="btn alt" id="clear">Limpiar</button>
+      </div>
+
+      <table id="chromatable" aria-label="Tabla cromática de notas por cuerda y posición">
+        <thead>
+          <tr>
+            <th>Posición</th>
+            <th>4ª cuerda (Sol)</th>
+            <th>3ª cuerda (Re)</th>
+            <th>2ª cuerda (La)</th>
+            <th>1ª cuerda (Mi)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 4) Recomendaciones -->
+    <section class="card">
+      <h2>4) Recomendaciones de estudio</h2>
+      <ul class="muted">
+        <li>Afina primero las cuerdas al aire (G–D–A–E / Sol–Re–La–Mi).</li>
+        <li>Practica decir en voz alta: “0 = Sol”, “1 = Sol♯/La♭”, “2 = La”…</li>
+        <li>Memoriza anclas: en 5 (quintas) y 7 (octavas).</li>
+        <li>Usa metrónomo y patrones: 0–1–2–3–4–5–6–7 / 0–2–4–5–7.</li>
+      </ul>
+    </section>
+
+    <!-- 5) Docentes -->
+    <section class="card">
+      <h2>5) Para docentes</h2>
+      <ul class="muted">
+        <li>Empieza por identificar al aire, luego suma semitonos con referentes auditivos.</li>
+        <li>Integra riffs en cuerda de La (0–2–4–5–7).</li>
+        <li>Refuerza equivalencias ♯/♭: Fa♯ = Sol♭, Do♯ = Re♭.</li>
+      </ul>
+    </section>
+
+    <!-- 6) Simulador -->
+    <section class="card" style="grid-column:1/-1">
+      <h2>6) Simulador de diapasón (0–7)</h2>
+      <p class="muted">Toca un cuadro para resaltar la ubicación. El 0 es la cuerda al aire.</p>
+      <div class="fret-wrap">
+        <div class="fret-pos-head" id="posHead"></div>
+        <div class="fretboard" id="fretboard"></div>
+      </div>
+    </section>
+
+    <!-- 7) Modo práctica -->
+    <section class="card" style="grid-column:1/-1">
+      <h2>7) Modo práctica (encuentra la nota)</h2>
+      <div class="toolbar">
+        <div class="btn alt">Objetivo: <strong id="practiceTarget">—</strong></div>
+        <div class="btn alt">Tiempo: <strong id="practiceCount">3</strong>s</div>
+        <button class="btn" id="practiceNext">Nueva nota</button>
+        <button class="btn alt" id="practiceShow">Mostrar ubicación</button>
+      </div>
+      <p class="muted">
+        Pulsa <em>Nueva nota</em>, búscala en tu violín o en el simulador y valida con <em>Mostrar ubicación</em>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap" style="margin-bottom:50px">
+    <div class="foot">Hecho con ♥ por Musicala.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
